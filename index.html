@@ -1,0 +1,2415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colégio Estadual Rio Sono Professora Aldeny de Castro Alexandre — Game das Normas (6º Ano)</title>
+  <style>
+    :root {
+      --purple-900: #2e1554;
+      --purple-800: #421f75;
+      --purple-700: #552b94;
+      --purple-600: #6b3ab5;
+      --purple-200: #e5d8fb;
+      --purple-100: #f5effe;
+      --gold-500: #f7b928;
+      --gold-400: #ffd154;
+      --gold-100: #fff7dc;
+      --green-600: #15803d;
+      --green-500: #22c55e;
+      --green-100: #dcfce7;
+      --red-600: #dc2626;
+      --red-100: #fee2e2;
+      --ink-900: #1e1633;
+      --ink-700: #463a62;
+      --ink-500: #6f638a;
+      --white: #ffffff;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --shadow-card: 0 14px 36px rgba(46, 21, 84, 0.14);
+      --shadow-soft: 0 6px 18px rgba(46, 21, 84, 0.10);
+      --font-sans: "Nunito", "Quicksand", "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--ink-900);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(247, 185, 40, 0.25), transparent 34%),
+        radial-gradient(circle at 88% 18%, rgba(107, 58, 181, 0.22), transparent 38%),
+        linear-gradient(160deg, #f8f4ff 0%, #efe6ff 48%, #fff7e2 100%);
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* MODO PROJETOR / SALA DE AULA */
+    body.projector-mode {
+      font-size: 122%;
+    }
+    body.projector-mode .app-shell {
+      max-width: 1180px;
+    }
+    body.projector-mode .scene-title {
+      font-size: clamp(1.7rem, 2.8vw, 2.3rem);
+    }
+    body.projector-mode .scene-story {
+      font-size: clamp(1.18rem, 1.7vw, 1.42rem);
+      line-height: 1.55;
+    }
+    body.projector-mode .option-btn {
+      font-size: clamp(1.12rem, 1.55vw, 1.32rem);
+      padding: 18px 20px;
+    }
+    body.projector-mode .key-badge {
+      display: inline-flex;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+    }
+
+    /* TOP BAR */
+    .topbar {
+      background: linear-gradient(90deg, var(--purple-900), var(--purple-700));
+      color: var(--white);
+      border-bottom: 4px solid var(--gold-500);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 6px 20px rgba(46, 21, 84, 0.24);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-crest {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--gold-500);
+      color: var(--purple-900);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      box-shadow: 0 3px 0 #c78b0c;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-text strong {
+      font-size: 0.92rem;
+      letter-spacing: 0.2px;
+      color: var(--white);
+    }
+
+    .brand-text span {
+      font-size: 0.76rem;
+      color: var(--gold-400);
+      font-weight: 700;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      appearance: none;
+      border: 2px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .chip-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .chip-btn.active {
+      background: var(--gold-500);
+      color: var(--purple-900);
+      border-color: var(--gold-400);
+    }
+
+    /* MAIN SHELL */
+    .app-shell {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 36px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* HUD */
+    .hud {
+      background: var(--white);
+      border: 2px solid var(--purple-200);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: 12px;
+    }
+
+    .hud-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--purple-100);
+      color: var(--purple-800);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .hud-pill.clock {
+      background: var(--purple-800);
+      color: var(--gold-400);
+    }
+
+    .hud-pill.score {
+      background: var(--gold-100);
+      color: #8a5600;
+      border: 1px solid #f4d274;
+    }
+
+    .hud-pill.combo {
+      background: linear-gradient(135deg, #ff7b00, #ffb703);
+      color: #fff;
+      animation: popIn 0.25s ease;
+    }
+
+    .team-turn-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #faf7ff;
+      border: 2px dashed var(--purple-200);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+    }
+
+    .team-score-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      border: 2px solid transparent;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .team-score-badge.purple {
+      background: var(--purple-100);
+      color: var(--purple-800);
+    }
+    .team-score-badge.gold {
+      background: var(--gold-100);
+      color: #8a5600;
+    }
+    .team-score-badge.current {
+      border-color: currentColor;
+      transform: scale(1.04);
+      box-shadow: 0 4px 12px rgba(66, 31, 117, 0.16);
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 14px;
+      background: var(--purple-100);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--purple-200);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--purple-600), var(--gold-500));
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .medals-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .medal-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #eee9f8;
+      border: 2px solid #d7c9f0;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      filter: grayscale(1);
+      opacity: 0.55;
+      transition: all 0.3s ease;
+    }
+
+    .medal-dot.earned {
+      filter: grayscale(0);
+      opacity: 1;
+      background: var(--gold-100);
+      border-color: var(--gold-500);
+      transform: scale(1.08);
+      box-shadow: 0 3px 10px rgba(247, 185, 40, 0.38);
+    }
+
+    /* CARD CONTAINER */
+    .card {
+      background: var(--white);
+      border: 3px solid var(--purple-200);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      animation: fadeSlide 0.32s ease;
+    }
+
+    /* START SCREEN */
+    .hero-banner {
+      background: linear-gradient(135deg, var(--purple-900) 0%, var(--purple-700) 58%, #6d3cc0 100%);
+      color: var(--white);
+      padding: 28px 24px 24px;
+      text-align: center;
+      position: relative;
+      border-bottom: 6px solid var(--gold-500);
+    }
+
+    .hero-ribbon {
+      display: inline-block;
+      background: var(--gold-500);
+      color: var(--purple-900);
+      font-weight: 900;
+      font-size: 0.85rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 0 #c98f0e;
+    }
+
+    .hero-title {
+      font-size: clamp(1.55rem, 3.6vw, 2.45rem);
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--white);
+      text-shadow: 0 3px 0 rgba(30, 12, 60, 0.45);
+      max-width: 820px;
+      margin: 0 auto 10px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2vw, 1.24rem);
+      font-weight: 800;
+      color: var(--gold-400);
+      margin-bottom: 12px;
+    }
+
+    .hero-tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .hero-art {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .hero-badge-card {
+      width: 56px;
+      height: 56px;
+      border-radius: 15px;
+      border: 3px solid #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 1.75rem;
+      box-shadow: 0 5px 12px rgba(24, 10, 48, 0.25);
+    }
+
+    .hero-badge-card.tall {
+      height: 62px;
+    }
+
+    .setup-body {
+      padding: 24px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .setup-box {
+      background: var(--purple-100);
+      border: 2px solid var(--purple-200);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .setup-box h3 {
+      font-size: 1rem;
+      color: var(--purple-800);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .choice-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .toggle-card {
+      appearance: none;
+      border: 2px solid #d4c3f3;
+      background: var(--white);
+      border-radius: var(--radius-sm);
+      padding: 12px 10px;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+      color: var(--ink-900);
+    }
+
+    .toggle-card strong {
+      font-size: 0.96rem;
+    }
+    .toggle-card span {
+      font-size: 0.8rem;
+      color: var(--ink-500);
+      font-weight: 700;
+    }
+
+    .toggle-card:hover {
+      border-color: var(--purple-600);
+      transform: translateY(-2px);
+    }
+
+    .toggle-card.selected {
+      background: linear-gradient(180deg, #fffdf4, var(--gold-100));
+      border-color: var(--gold-500);
+      box-shadow: 0 4px 0 var(--gold-500);
+      color: var(--purple-900);
+    }
+
+    .start-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      padding-top: 4px;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: none;
+      background: linear-gradient(180deg, var(--gold-400), var(--gold-500));
+      color: var(--purple-900);
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 1.15rem;
+      padding: 15px 30px;
+      border-radius: 16px;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #c78b0c;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.04);
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 #c78b0c;
+    }
+
+    .btn-primary:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #c78b0c;
+    }
+
+    .btn-secondary {
+      appearance: none;
+      border: 2px solid var(--purple-700);
+      background: var(--white);
+      color: var(--purple-800);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 13px 22px;
+      border-radius: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.14s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--purple-100);
+      transform: translateY(-1px);
+    }
+
+    /* SCENE AREA */
+    .scene-header {
+      background: linear-gradient(135deg, var(--purple-800), var(--purple-600));
+      color: var(--white);
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .phase-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--gold-400);
+      margin-bottom: 6px;
+    }
+
+    .scene-title {
+      font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .scene-visual {
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 2px solid rgba(255, 209, 84, 0.55);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .scene-body {
+      padding: 22px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .scene-story {
+      font-size: 1.08rem;
+      line-height: 1.55;
+      color: var(--ink-900);
+      background: #faf7ff;
+      border-left: 5px solid var(--gold-500);
+      padding: 14px 16px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    /* MINI-GAME 1: MOCHILA & LOOK */
+    .backpack-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--gold-100);
+      border: 2px solid var(--gold-500);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-weight: 800;
+      color: var(--purple-900);
+    }
+
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .item-card {
+      appearance: none;
+      border: 2px solid var(--purple-200);
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+      color: var(--ink-900);
+      position: relative;
+    }
+
+    .item-card:hover:not(:disabled) {
+      border-color: var(--purple-600);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .item-icon {
+      font-size: 2.3rem;
+      line-height: 1;
+    }
+
+    .item-card strong {
+      font-size: 0.96rem;
+      line-height: 1.25;
+    }
+
+    .item-card small {
+      font-size: 0.78rem;
+      color: var(--ink-500);
+      font-weight: 700;
+    }
+
+    .item-card.picked-ok {
+      background: var(--green-100);
+      border-color: var(--green-500);
+      color: #14532d;
+      cursor: default;
+    }
+
+    .item-card.picked-bad {
+      background: var(--red-100);
+      border-color: var(--red-600);
+      color: #7f1d1d;
+      animation: shake 0.35s ease;
+    }
+
+    /* CLOCK DISPLAY FOR MINI-GAMES */
+    .clock-showcase {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, #f3ebff, #fff9e6);
+      border: 2px solid var(--purple-200);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .digital-clock {
+      background: var(--purple-900);
+      color: var(--gold-400);
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      font-weight: 900;
+      letter-spacing: 2px;
+      padding: 12px 24px;
+      border-radius: 16px;
+      border: 3px solid var(--gold-500);
+      box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.35);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .clock-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-width: 340px;
+    }
+
+    .clock-meta strong {
+      color: var(--purple-800);
+      font-size: 1.05rem;
+    }
+
+    .clock-meta span {
+      color: var(--ink-700);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    /* OPTIONS LIST */
+    .options-list {
+      display: grid;
+      gap: 11px;
+    }
+
+    .options-list.grid-3 {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+
+    .options-list.grid-2 {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .option-btn {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      border: 2px solid var(--purple-200);
+      background: var(--white);
+      color: var(--ink-900);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.14s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--purple-600);
+      background: #faf7ff;
+      transform: translateX(3px);
+    }
+
+    .option-btn.clock-choice {
+      flex-direction: column;
+      text-align: center;
+      justify-content: center;
+      padding: 20px 14px;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--purple-900);
+    }
+
+    .option-btn.clock-choice:hover:not(:disabled) {
+      transform: translateY(-3px);
+    }
+
+    .option-btn.tf-btn {
+      justify-content: center;
+      padding: 20px 18px;
+      font-size: 1.2rem;
+    }
+
+    .key-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--purple-100);
+      color: var(--purple-800);
+      border: 1px solid var(--purple-200);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct {
+      background: var(--green-100);
+      border-color: var(--green-500);
+      color: #14532d;
+    }
+    .option-btn.correct .key-badge {
+      background: var(--green-500);
+      color: var(--white);
+      border-color: var(--green-600);
+    }
+
+    .option-btn.wrong {
+      background: var(--red-100);
+      border-color: var(--red-600);
+      color: #7f1d1d;
+      animation: shake 0.34s ease;
+    }
+    .option-btn.wrong .key-badge {
+      background: var(--red-600);
+      color: var(--white);
+      border-color: var(--red-600);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    /* PATROL MINI-GAME CARDS */
+    .patrol-progress {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .patrol-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      background: var(--purple-100);
+      color: var(--purple-800);
+      border: 2px solid transparent;
+    }
+    .patrol-pill.active {
+      border-color: var(--purple-700);
+      background: var(--gold-100);
+      color: var(--purple-900);
+    }
+    .patrol-pill.done {
+      background: var(--green-100);
+      color: #14532d;
+    }
+
+    /* FEEDBACK PANEL */
+    .feedback-box {
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: grid;
+      gap: 8px;
+      animation: popIn 0.24s ease;
+    }
+
+    .feedback-box.ok {
+      background: var(--green-100);
+      border: 2px solid var(--green-500);
+      color: #14532d;
+    }
+
+    .feedback-box.warn {
+      background: #fff4ed;
+      border: 2px solid #f97316;
+      color: #7c2d12;
+    }
+
+    .feedback-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-weight: 900;
+      font-size: 1.05rem;
+    }
+
+    .norma-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--purple-800);
+      color: var(--gold-400);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+
+    .feedback-text {
+      font-size: 0.98rem;
+      line-height: 1.5;
+      font-weight: 700;
+    }
+
+    .next-row {
+      display: flex;
+      justify-content: flex-end;
+      padding-top: 4px;
+    }
+
+    /* FINAL SCREEN */
+    .final-hero {
+      background: linear-gradient(135deg, var(--purple-900), var(--purple-700));
+      color: var(--white);
+      padding: 28px 22px;
+      text-align: center;
+      border-bottom: 6px solid var(--gold-500);
+    }
+
+    .trophy-big {
+      font-size: 4rem;
+      line-height: 1;
+      margin-bottom: 8px;
+      animation: bounceSlow 1.8s infinite ease-in-out;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .stat-tile {
+      background: var(--purple-100);
+      border: 2px solid var(--purple-200);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-tile strong {
+      display: block;
+      font-size: 1.75rem;
+      color: var(--purple-800);
+      font-weight: 900;
+    }
+
+    .stat-tile span {
+      font-size: 0.85rem;
+      color: var(--ink-700);
+      font-weight: 800;
+    }
+
+    .medals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+    }
+
+    .medal-card {
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      text-align: center;
+      border: 2px solid var(--gold-500);
+      background: var(--gold-100);
+      color: var(--purple-900);
+    }
+
+    .medal-card .m-ico {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .medal-card strong {
+      font-size: 0.9rem;
+      display: block;
+    }
+
+    .medal-card small {
+      font-size: 0.76rem;
+      color: var(--ink-700);
+      font-weight: 700;
+    }
+
+    /* FOOTER MOTTO */
+    .footer-motto {
+      background: var(--purple-900);
+      color: var(--white);
+      text-align: center;
+      padding: 12px 16px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      font-size: 0.95rem;
+      border-top: 4px solid var(--gold-500);
+    }
+
+    .footer-motto span {
+      color: var(--gold-400);
+    }
+
+    /* MODAL 13 NORMAS */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 10, 48, 0.72);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: var(--white);
+      width: 100%;
+      max-width: 820px;
+      max-height: 88vh;
+      border-radius: var(--radius-lg);
+      border: 3px solid var(--gold-500);
+      box-shadow: 0 24px 60px rgba(15, 6, 33, 0.45);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: popIn 0.2s ease;
+    }
+
+    .modal-header {
+      background: var(--purple-800);
+      color: var(--white);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-header h2 {
+      font-size: 1.12rem;
+      font-weight: 900;
+    }
+
+    .modal-close {
+      appearance: none;
+      border: none;
+      background: var(--gold-500);
+      color: var(--purple-900);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-weight: 900;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .modal-content {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 10px;
+    }
+
+    .norma-item {
+      background: var(--purple-100);
+      border: 1.5px solid var(--purple-200);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .norma-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--purple-800);
+      color: var(--gold-400);
+      font-weight: 900;
+      font-size: 0.9rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .norma-item p {
+      font-size: 0.9rem;
+      line-height: 1.4;
+      color: var(--ink-900);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    @keyframes bounceSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @media (max-width: 600px) {
+      .choice-row {
+        grid-template-columns: 1fr;
+      }
+      .scene-header {
+        padding: 14px 16px;
+      }
+      .scene-body {
+        padding: 16px;
+      }
+      .brand-text strong {
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- BARRA SUPERIOR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-mini">
+        <div class="brand-crest" aria-hidden="true">6º</div>
+        <div class="brand-text">
+          <strong>Colégio Estadual Rio Sono Professora Aldeny de Castro Alexandre</strong>
+          <span>Normas Internas · Juntos Aprendemos Melhor</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btn-rules" class="chip-btn" type="button" title="Abrir a cartilha das 13 normas">
+          📜 13 Normas
+        </button>
+        <button id="btn-projector" class="chip-btn" type="button" title="Alternar fonte ampliada para projetor/TV">
+          🖥️ Projetor
+        </button>
+        <button id="btn-sound" class="chip-btn active" type="button" title="Ligar ou silenciar efeitos sonoros">
+          🔊 Som
+        </button>
+        <button id="btn-home" class="chip-btn hidden" type="button" title="Voltar à tela inicial">
+          🏠 Início
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- HUD DO JOGO -->
+    <section id="game-hud" class="hud hidden" aria-label="Painel do jogador">
+      <div class="hud-top">
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <span id="hud-clock" class="hud-pill clock">⏰ 06h35</span>
+          <span id="hud-phase" class="hud-pill">Fase 1 de 6</span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <span id="hud-combo" class="hud-pill combo hidden">🔥 Combo x2</span>
+          <span id="hud-score" class="hud-pill score">⭐ 0 pts</span>
+        </div>
+      </div>
+
+      <div id="team-turn-bar" class="team-turn-bar hidden">
+        <span id="team-purple-badge" class="team-score-badge purple current">🟣 Time Roxo: 0 pts</span>
+        <strong id="team-turn-label" style="color:var(--purple-800); font-size:0.92rem;">Vez do Time Roxo!</strong>
+        <span id="team-gold-badge" class="team-score-badge gold">🟡 Time Amarelo: 0 pts</span>
+      </div>
+
+      <div class="progress-row">
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <div class="medals-strip" id="medals-strip" aria-label="Medalhas conquistadas">
+          <span class="medal-dot" data-medal="0" title="Mochila Nota 10">🎒</span>
+          <span class="medal-dot" data-medal="1" title="Pontualidade Master">⏰</span>
+          <span class="medal-dot" data-medal="2" title="Foco Total em Sala">📚</span>
+          <span class="medal-dot" data-medal="3" title="Embaixador do Respeito">🤝</span>
+          <span class="medal-dot" data-medal="4" title="Guardião do Rio Sono">🏆</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÁREA PRINCIPAL DINÂMICA -->
+    <section id="stage" class="card" aria-live="polite"></section>
+  </main>
+
+  <footer class="footer-motto">
+    ★ RESPEITO É ATITUDE. <span>SEMPRE!</span> ★ &nbsp;·&nbsp; Bem-vindos ao 6º ano!
+  </footer>
+
+  <!-- MODAL DAS 13 NORMAS -->
+  <div id="rules-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="modal-title">📜 Normas Internas — Colégio Estadual Rio Sono Profª Aldeny de Castro Alexandre</h2>
+        <button id="btn-close-rules" class="modal-close" type="button" aria-label="Fechar">✕</button>
+      </div>
+      <div id="rules-list" class="modal-content"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. DADOS OFICIAIS DAS 13 NORMAS
+       ========================================================================= */
+    const NORMAS = [
+      { n: 1, texto: "Horários: manhã 07h às 11h25; tarde 13h às 17h25; tolerância de até 10 minutos somente com justificativa." },
+      { n: 2, texto: "Traga sua garrafinha ou copo individual." },
+      { n: 3, texto: "Durante a aula, só saia para banheiro ou bebedouro com orientação do professor; não sair na 1ª e na 4ª aula." },
+      { n: 4, texto: "Fique em sala durante as aulas; não circule sem motivo pelos corredores ou pela biblioteca." },
+      { n: 5, texto: "Celular e outros aparelhos eletrônicos não são permitidos durante aulas, recreios e atividades; se forem usados sem autorização, serão recolhidos e entregues ao responsável." },
+      { n: 6, texto: "Para sair antes do fim do turno, é necessária autorização da orientação educacional e do responsável." },
+      { n: 7, texto: "Use o uniforme escolar completo; não use bonés, óculos de sol ou roupas inadequadas." },
+      { n: 8, texto: "O lanche é às 09h20, no turno da manhã, e às 15h20, no turno da tarde." },
+      { n: 9, texto: "Não pule o muro." },
+      { n: 10, texto: "Cuide do patrimônio: quem danificar objetos de propósito deverá reparar os prejuízos e poderá receber suspensão." },
+      { n: 11, texto: "Respeite todos: não são aceitas agressões físicas ou verbais, bullying, desacato, bebidas alcoólicas ou drogas ilícitas; essas atitudes podem gerar suspensão de até três dias." },
+      { n: 12, texto: "Leve o livro didático para as aulas; esquecer pode exigir comunicação e assinatura do responsável." },
+      { n: 13, texto: "A quadra e outros espaços só podem ser usados com autorização e acompanhamento da escola." }
+    ];
+
+    const MEDALS = [
+      { icon: "🎒", name: "Mochila Nota 10", desc: "Fase 1: Preparação" },
+      { icon: "⏰", name: "Pontualidade Master", desc: "Fase 2: Portão & Horário" },
+      { icon: "📚", name: "Foco Total em Sala", desc: "Fase 3: Em Sala de Aula" },
+      { icon: "🤝", name: "Embaixador do Respeito", desc: "Fase 4: Recreio & Convivência" },
+      { icon: "🏆", name: "Guardião do Rio Sono", desc: "Fase 5: Reta Final & Quadra" }
+    ];
+
+    /* =========================================================================
+       2. MOTOR DE ÁUDIO 100% OFFLINE (WEB AUDIO API)
+       ========================================================================= */
+    const SoundFX = (() => {
+      let ctx = null;
+      let enabled = true;
+
+      function ensureCtx() {
+        if (!enabled) return null;
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
+        return ctx;
+      }
+
+      function tone(freq, duration, type = "sine", vol = 0.14, delay = 0) {
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime + delay;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      return {
+        isEnabled: () => enabled,
+        setEnabled: (v) => { enabled = !!v; },
+        click: () => tone(520, 0.06, "triangle", 0.08),
+        ok: (combo = 1) => {
+          const boost = Math.min(combo - 1, 5) * 45;
+          tone(523 + boost, 0.12, "triangle", 0.14, 0);
+          tone(659 + boost, 0.16, "triangle", 0.15, 0.09);
+        },
+        warn: () => {
+          tone(280, 0.13, "sawtooth", 0.08, 0);
+          tone(210, 0.22, "triangle", 0.11, 0.1);
+        },
+        medal: () => {
+          [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.16, "triangle", 0.14, i * 0.08));
+        },
+        victory: () => {
+          const notes = [523, 659, 784, 659, 1046];
+          const times = [0, 0.1, 0.2, 0.32, 0.44];
+          notes.forEach((f, i) => tone(f, i === 4 ? 0.45 : 0.14, "triangle", 0.16, times[i]));
+        }
+      };
+    })();
+
+    /* =========================================================================
+       3. CONFETE LEVE EM CANVAS
+       ========================================================================= */
+    let confettiRaf = null;
+    function stopConfetti() {
+      if (confettiRaf) {
+        cancelAnimationFrame(confettiRaf);
+        confettiRaf = null;
+      }
+      const canvas = document.getElementById("confetti-canvas");
+      const c = canvas.getContext("2d");
+      c.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function launchConfetti(count = 75) {
+      stopConfetti();
+      const canvas = document.getElementById("confetti-canvas");
+      const c = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#f7b928", "#6b3ab5", "#22c55e", "#ffd154", "#ec4899", "#38bdf8"];
+      const pieces = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 140,
+        w: 7 + Math.random() * 7,
+        h: 10 + Math.random() * 8,
+        vx: (Math.random() - 0.5) * 4,
+        vy: 2.8 + Math.random() * 4.2,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.22,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+
+      let frames = 0;
+      function tick() {
+        frames++;
+        c.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        for (const p of pieces) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          if (p.y < canvas.height + 30) alive = true;
+          c.save();
+          c.translate(p.x, p.y);
+          c.rotate(p.rot);
+          c.fillStyle = p.color;
+          c.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          c.restore();
+        }
+        if (alive && frames < 160) confettiRaf = requestAnimationFrame(tick);
+        else stopConfetti();
+      }
+      confettiRaf = requestAnimationFrame(tick);
+    }
+
+    /* =========================================================================
+       4. ESTADO DO JOGO E CONSTRUTOR DE FASES POR TURNO
+       ========================================================================= */
+    const state = {
+      screen: "start", // start | play | end
+      shift: "manha",  // manha | tarde
+      projector: false,
+      teamsMode: false, // false = Individual/Turma | true = 2 Equipes (Roxo vs Amarelo)
+      currentTeam: 0,   // 0 = Roxo, 1 = Amarelo
+      teamScores: [0, 0],
+      stepIndex: 0,
+      score: 0,
+      combo: 0,
+      bestCombo: 0,
+      correctCount: 0,
+      totalEvaluated: 0,
+      medals: [false, false, false, false, false],
+      steps: [],
+      answeredCurrent: false,
+      backpackPicked: new Set(),
+      backpackErrors: 0,
+      patrolIdx: 0,
+      patrolAnswered: false
+    };
+
+    function getShiftTimes(shift) {
+      if (shift === "tarde") {
+        return {
+          nome: "Tarde",
+          periodo: "13h às 17h25",
+          casa: "12h35",
+          entrada: "13h00",
+          atrasoOk: "13h08",
+          atrasoFora: "13h15",
+          aula1: "13h15 · 1ª Aula",
+          aula2: "14h10 · 2ª Aula",
+          aula3: "14h55 · 3ª Aula",
+          lanche: "15h20",
+          lancheDistratores: ["14h30", "15h20", "16h05"],
+          aula4: "16h15 · 4ª Aula",
+          saidaCedo: "16h40",
+          saida: "17h25"
+        };
+      }
+      return {
+        nome: "Manhã",
+        periodo: "07h às 11h25",
+        casa: "06h35",
+        entrada: "07h00",
+        atrasoOk: "07h08",
+        atrasoFora: "07h15",
+        aula1: "07h15 · 1ª Aula",
+        aula2: "08h10 · 2ª Aula",
+        aula3: "08h55 · 3ª Aula",
+        lanche: "09h20",
+        lancheDistratores: ["08h30", "09h20", "10h10"],
+        aula4: "10h15 · 4ª Aula",
+        saidaCedo: "10h40",
+        saida: "11h25"
+      };
+    }
+
+    function buildSteps(shift) {
+      const t = getShiftTimes(shift);
+      return [
+        /* FASE 1 — MINI-GAME MOCHILA & LOOK */
+        {
+          id: "backpack",
+          type: "backpack",
+          phaseNum: 1,
+          phaseName: "Fase 1 · Em Casa",
+          clock: t.casa,
+          icon: "🎒",
+          medalIndex: 0,
+          title: "Missão Mochila & Uniforme!",
+          story: `Você vai para o turno da ${t.nome} (${t.periodo}). Clique nos <strong>4 itens certos</strong> para vestir e colocar na mochila — e fuja das armadilhas proibidas pelas normas!`,
+          items: [
+            { id: "uniforme", emoji: "👕", label: "Uniforme completo", sub: "Camiseta e calça/bermuda escolar", ok: true, norma: 7, msg: "Perfeito! Norma 7: use sempre o uniforme escolar completo." },
+            { id: "bone", emoji: "🧢", label: "Boné estiloso", sub: "Acessório extra", ok: false, norma: 7, msg: "Ops! Pela Norma 7, não é permitido usar bonés na escola." },
+            { id: "garrafinha", emoji: "🥤", label: "Garrafinha individual", sub: "Sua água garantida", ok: true, norma: 2, msg: "Boa! Norma 2: traga sempre sua garrafinha ou copo individual." },
+            { id: "oculos", emoji: "🕶️", label: "Óculos de sol", sub: "Para tirar onda no pátio", ok: false, norma: 7, msg: "Atenção à Norma 7: óculos de sol não fazem parte do uniforme escolar." },
+            { id: "livro", emoji: "📘", label: "Livro didático", sub: "Material das aulas do dia", ok: true, norma: 12, msg: "Excelente! Norma 12: leve o livro didático — esquecer pode exigir comunicação e assinatura do responsável." },
+            { id: "celular", emoji: "📱", label: "Celular para o recreio", sub: "Jogar no intervalo", ok: false, norma: 5, msg: "Cuidado! Norma 5: celular não é permitido durante aulas, recreios nem atividades." },
+            { id: "roupa", emoji: "🪩", label: "Roupa de passeio", sub: "Sem uniforme", ok: false, norma: 7, msg: "Norma 7: roupas inadequadas não são permitidas — use o uniforme escolar completo." },
+            { id: "caderno", emoji: "📓", label: "Caderno e estojo", sub: "Pronto para anotar", ok: true, norma: 12, msg: "Mochila organizada! Material completo para aprender melhor." }
+          ]
+        },
+
+        /* FASE 2A — PORTÃO: HORÁRIO E TOLERÂNCIA */
+        {
+          id: "gate-clock",
+          type: "choice",
+          phaseNum: 2,
+          phaseName: "Fase 2 · Chegada no Portão",
+          clock: t.atrasoOk,
+          icon: "⏰",
+          clockBox: {
+            time: t.atrasoOk,
+            heading: `Horário oficial do turno da ${t.nome}: ${t.periodo}`,
+            detail: "Você chegou 8 minutos depois do sinal, trazendo justificativa."
+          },
+          title: "O sinal já tocou! E agora?",
+          story: `O relógio marca <strong>${t.atrasoOk}</strong> (8 minutos após o início) e você trouxe uma <strong>justificativa</strong>. O que diz a regra da escola sobre atrasos?`,
+          norma: 1,
+          options: [
+            { text: "Pode entrar! A tolerância é de até 10 minutos somente com justificativa.", ok: true },
+            { text: "Pode entrar até 30 minutos atrasado mesmo sem justificativa.", ok: false },
+            { text: "Não existe tolerância nenhuma, nem com justificativa.", ok: false },
+            { text: "Pode ficar esperando do lado de fora até o horário do lanche.", ok: false }
+          ],
+          feedbackOk: `Acertou em cheio! No turno da ${t.nome} (${t.periodo}), a tolerância é de até 10 minutos somente com justificativa.`,
+          feedbackWarn: `Fique ligado na Norma 1: o turno da ${t.nome} é das ${t.periodo}, com tolerância de até 10 minutos apenas com justificativa.`
+        },
+
+        /* FASE 2B — PORTÃO: MURO */
+        {
+          id: "gate-wall",
+          type: "choice",
+          phaseNum: 2,
+          phaseName: "Fase 2 · Segurança na Entrada",
+          clock: t.atrasoFora,
+          icon: "🧱",
+          medalIndex: 1,
+          title: "Atalho perigoso no portão!",
+          story: `Um colega chegou às <strong>${t.atrasoFora}</strong> sem justificativa e te chama: <em>"Bora pular o muro ali atrás que ninguém está olhando!"</em> Qual é a atitude certa?`,
+          norma: 9,
+          options: [
+            { text: "Recusar na hora! Nunca se deve pular o muro — é perigoso e proibido.", ok: true },
+            { text: "Pular rapidinho só dessa vez para não perder a chamada.", ok: false },
+            { text: "Ajudar o colega a subir no muro e depois entrar pelo portão.", ok: false }
+          ],
+          feedbackOk: "Show de responsabilidade! Pular o muro coloca sua segurança em risco e é estritamente proibido. Medalha Pontualidade Master desbloqueada!",
+          feedbackWarn: "Atenção à Norma 9: Não pule o muro! A entrada e saída devem acontecer sempre pelo portão oficial."
+        },
+
+        /* FASE 3A — 1ª AULA BANHEIRO */
+        {
+          id: "class-1st",
+          type: "choice",
+          phaseNum: 3,
+          phaseName: "Fase 3 · Em Sala de Aula",
+          clock: t.aula1,
+          icon: "🚻",
+          title: "Vontade de sair logo na 1ª aula!",
+          story: `A <strong>1ª aula</strong> acabou de começar e você pensou em pedir para ir ao banheiro ou ao bebedouro. O que determinam as normas?`,
+          norma: 3,
+          options: [
+            { text: "Aguardar! Não se pode sair na 1ª (nem na 4ª) aula, e nas demais só com orientação do professor.", ok: true },
+            { text: "Levantar e sair quietinho sem precisar avisar o professor.", ok: false },
+            { text: "Na 1ª aula é sempre liberado sair à vontade.", ok: false }
+          ],
+          feedbackOk: "Mandou bem! Na 1ª e na 4ª aula não se sai de sala; nas outras aulas, apenas com orientação do professor.",
+          feedbackWarn: "Lembre-se da Norma 3: durante a aula, só saia para banheiro ou bebedouro com orientação do professor — e nunca na 1ª nem na 4ª aula."
+        },
+
+        /* FASE 3B — CORREDOR E BIBLIOTECA */
+        {
+          id: "class-hallway",
+          type: "choice",
+          phaseNum: 3,
+          phaseName: "Fase 3 · Em Sala de Aula",
+          clock: t.aula2,
+          icon: "🏫",
+          title: "Passeio pelo corredor?",
+          story: "Você terminou sua tarefa mais cedo e um amigo sugere dar uma voltinha pelos corredores ou ir até a biblioteca sem motivo. O que você faz?",
+          norma: 4,
+          options: [
+            { text: "Fica em sala durante a aula! Não devemos circular sem motivo pelos corredores ou pela biblioteca.", ok: true },
+            { text: "Vai dar uma volta pelos corredores desde que faça silêncio.", ok: false },
+            { text: "Vai para a biblioteca conversar sem avisar o professor.", ok: false }
+          ],
+          feedbackOk: "Atitude nota 10! Permanecer em sala mantém a concentração da turma e evita atrapalhar outras salas.",
+          feedbackWarn: "Olha a Norma 4: fique em sala durante as aulas e não circule sem motivo pelos corredores ou pela biblioteca."
+        },
+
+        /* FASE 3C — CELULAR EM SALA */
+        {
+          id: "class-phone",
+          type: "choice",
+          phaseNum: 3,
+          phaseName: "Fase 3 · Em Sala de Aula",
+          clock: t.aula3,
+          icon: "📵",
+          medalIndex: 2,
+          title: "Celular tocando na atividade!",
+          story: "Durante a aula, alguém puxa o celular escondido embaixo da carteira sem autorização. O que a norma prevê nessa situação?",
+          norma: 5,
+          options: [
+            { text: "O aparelho será recolhido pela escola e entregue somente ao responsável.", ok: true },
+            { text: "Se estiver no modo silencioso, o aluno pode usar normalmente.", ok: false },
+            { text: "O professor devolve no final da mesma aula sem avisar ninguém.", ok: false }
+          ],
+          feedbackOk: "Certíssimo! Celular e eletrônicos não são permitidos sem autorização — e você ganhou a medalha Foco Total em Sala!",
+          feedbackWarn: "Norma 5: celular e outros eletrônicos não são permitidos em aulas, recreios e atividades; se usados sem autorização, serão recolhidos e entregues ao responsável."
+        },
+
+        /* FASE 4A — MINI-GAME HORÁRIO DO LANCHE */
+        {
+          id: "snack-clock",
+          type: "clockChoice",
+          phaseNum: 4,
+          phaseName: "Fase 4 · Hora do Lanche",
+          clock: t.lanche,
+          icon: "🥪",
+          title: `Qual é o horário oficial do lanche no turno da ${t.nome}?`,
+          story: `Bateu aquela fome! Escolha no relógio abaixo o <strong>horário exato do lanche</strong> para quem estuda no turno da <strong>${t.nome}</strong>:`,
+          norma: 8,
+          choices: t.lancheDistratores.map(hr => ({ text: hr, ok: hr === t.lanche })),
+          feedbackOk: `Na mosca! O lanche é às ${t.lanche} no turno da ${t.nome} (09h20 de manhã e 15h20 à tarde).`,
+          feedbackWarn: `Fique de olho na Norma 8: o lanche é às 09h20 no turno da manhã e às 15h20 no turno da tarde!`
+        },
+
+        /* FASE 4B — MINI-GAME PATRULHA DO RECREIO (3 CENAS SEQUENCIAIS NO PÁTIO) */
+        {
+          id: "patrol",
+          type: "patrol",
+          phaseNum: 4,
+          phaseName: "Fase 4 · Patrulha do Recreio",
+          clock: t.lanche,
+          icon: "🤝",
+          medalIndex: 3,
+          title: "Patrulha do Respeito no Pátio!",
+          story: "No recreio aconteceram <strong>3 situações rápidas</strong>. Ajude a resolver cada uma com a atitude certa!",
+          missions: [
+            {
+              badge: "1/3 · Recreio & Celular",
+              prompt: "Um colega diz: \"Agora é recreio, já posso pegar o celular para gravar vídeo!\". Qual é a resposta certa?",
+              norma: 5,
+              options: [
+                { text: "Não pode! A Norma 5 proíbe celular em aulas, recreios e atividades.", ok: true },
+                { text: "Pode sim, a proibição vale só dentro da sala de aula.", ok: false }
+              ],
+              feedbackOk: "Exato! No recreio também é hora de conversar e conviver — celular continua proibido.",
+              feedbackWarn: "Atenção à Norma 5: celular e eletrônicos não são permitidos durante aulas, recreios e atividades."
+            },
+            {
+              badge: "2/3 · Patrimônio Escolar",
+              prompt: "Outro aluno ameaça chutar um vaso de planta e riscar uma carteira de propósito. O que ele precisa saber?",
+              norma: 10,
+              options: [
+                { text: "Quem danificar objetos de propósito deverá reparar os prejuízos e poderá receber suspensão.", ok: true },
+                { text: "A escola conserta tudo depois e não acontece nada com quem quebrou.", ok: false }
+              ],
+              feedbackOk: "Muito bem! A escola é de todos — cuidar do patrimônio é cuidar do nosso espaço.",
+              feedbackWarn: "Norma 10: cuide do patrimônio! Quem danificar objetos de propósito deverá reparar os prejuízos e poderá receber suspensão."
+            },
+            {
+              badge: "3/3 · Respeito é Atitude",
+              prompt: "Um grupinho começa a fazer bullying e xingar um estudante novo no pátio. Como agir?",
+              norma: 11,
+              options: [
+                { text: "Respeitar todos, apoiar o colega e avisar a escola — bullying e agressões podem gerar suspensão de até 3 dias.", ok: true },
+                { text: "Dar risada junto porque é só \"brincadeira\" de recreio.", ok: false }
+              ],
+              feedbackOk: "Respeito é atitude, sempre! Agressões, bullying, desacato, bebidas alcoólicas ou drogas ilícitas não são aceitos (suspensão de até 3 dias). Medalha Embaixador do Respeito desbloqueada!",
+              feedbackWarn: "Norma 11: respeite todos! Não são aceitas agressões físicas ou verbais, bullying, desacato, bebidas alcoólicas ou drogas ilícitas (suspensão de até 3 dias)."
+            }
+          ]
+        },
+
+        /* FASE 5A — 4ª AULA */
+        {
+          id: "class-4th",
+          type: "choice",
+          phaseNum: 5,
+          phaseName: "Fase 5 · Reta Final",
+          clock: t.aula4,
+          icon: "🔔",
+          title: "Chegamos à 4ª aula!",
+          story: "Estamos na <strong>4ª aula</strong> e bateu vontade de sair até o bebedouro. Qual é o combinado oficial da escola?",
+          norma: 3,
+          options: [
+            { text: "Permanecer na sala! Assim como na 1ª aula, não se deve sair na 4ª aula.", ok: true },
+            { text: "Pode sair sem problemas porque a regra só proíbe a 1ª aula.", ok: false },
+            { text: "Pode sair levando um colega junto para fazer companhia.", ok: false }
+          ],
+          feedbackOk: "Memória afiada! A Norma 3 proíbe saídas na 1ª e na 4ª aula — e por isso trazer sua garrafinha (Norma 2) ajuda muito!",
+          feedbackWarn: "Lembre da dupla da Norma 3: não sair na 1ª e nem na 4ª aula!"
+        },
+
+        /* FASE 5B — SAÍDA ANTECIPADA */
+        {
+          id: "early-leave",
+          type: "choice",
+          phaseNum: 5,
+          phaseName: "Fase 5 · Reta Final",
+          clock: t.saidaCedo,
+          icon: "📋",
+          title: "Preciso sair antes do fim do turno!",
+          story: `São <strong>${t.saidaCedo}</strong> (antes das ${t.saida}) e surgiu uma necessidade de ir embora mais cedo. O que é obrigatório para poder sair?`,
+          norma: 6,
+          options: [
+            { text: "Autorização da orientação educacional e do responsável.", ok: true },
+            { text: "Apenas avisar um colega de turma e sair pelo portão.", ok: false },
+            { text: "Mandar uma mensagem rápida do próprio celular e ir embora.", ok: false }
+          ],
+          feedbackOk: "Certíssimo! Segurança em primeiro lugar: sair antes do fim do turno exige autorização da orientação educacional e do responsável.",
+          feedbackWarn: "Atenção à Norma 6: para sair antes do fim do turno, é necessária autorização da orientação educacional e do responsável."
+        },
+
+        /* FASE 5C — QUADRA E OUTROS ESPAÇOS */
+        {
+          id: "court-rule",
+          type: "choice",
+          phaseNum: 5,
+          phaseName: "Fase 5 · Quadra e Espaços",
+          clock: t.saida,
+          icon: "🏀",
+          medalIndex: 4,
+          title: "A quadra está livre com uma bola!",
+          story: "Vocês passam perto da quadra, veem uma bola no chão e não há nenhum professor ou funcionário acompanhando. Pode entrar jogando?",
+          norma: 13,
+          options: [
+            { text: "Não! A quadra e outros espaços só podem ser usados com autorização e acompanhamento da escola.", ok: true },
+            { text: "Sim, se o portão da quadra estiver encostado está liberado.", ok: false },
+            { text: "Sim, contanto que ninguém chute a bola para fora.", ok: false }
+          ],
+          feedbackOk: "Incrível! Quadra e espaços coletivos sempre com autorização e acompanhamento da escola. Medalha Guardião do Rio Sono conquistada!",
+          feedbackWarn: "Norma 13: a quadra e outros espaços só podem ser usados com autorização e acompanhamento da escola."
+        },
+
+        /* BÔNUS RELÂMPAGO — VERDADEIRO OU MITO (3 RODADAS) */
+        {
+          id: "bonus-1",
+          type: "tf",
+          phaseNum: 6,
+          phaseName: "Bônus Relâmpago · 1/3",
+          clock: t.saida,
+          icon: "⚡",
+          title: "Verdadeiro ou Mito?",
+          story: "<strong>Afirmação:</strong> \"Esquecer o livro didático em casa nunca dá problema nem precisa avisar ninguém.\"",
+          norma: 12,
+          answerIsTrue: false,
+          feedbackOk: "MITO! Pela Norma 12, levar o livro didático é dever do aluno e esquecer pode exigir comunicação e assinatura do responsável.",
+          feedbackWarn: "Na verdade isso é MITO! Norma 12: leve o livro didático para as aulas; esquecer pode exigir comunicação e assinatura do responsável."
+        },
+        {
+          id: "bonus-2",
+          type: "tf",
+          phaseNum: 6,
+          phaseName: "Bônus Relâmpago · 2/3",
+          clock: t.saida,
+          icon: "⚡",
+          title: "Verdadeiro ou Mito?",
+          story: "<strong>Afirmação:</strong> \"Quem danificar objetos da escola de propósito deverá reparar os prejuízos e poderá receber suspensão.\"",
+          norma: 10,
+          answerIsTrue: true,
+          feedbackOk: "VERDADEIRO! Norma 10 na ponta da língua: cuidar do patrimônio é compromisso de todo estudante.",
+          feedbackWarn: "Isso é VERDADEIRO! A Norma 10 determina que quem danificar objetos de propósito deverá reparar os prejuízos e poderá receber suspensão."
+        },
+        {
+          id: "bonus-3",
+          type: "tf",
+          phaseNum: 6,
+          phaseName: "Bônus Relâmpago · 3/3",
+          clock: t.saida,
+          icon: "⚡",
+          title: "Verdadeiro ou Mito?",
+          story: "<strong>Afirmação:</strong> \"Desacato, agressões verbais ou bullying podem gerar suspensão de até três dias.\"",
+          norma: 11,
+          answerIsTrue: true,
+          feedbackOk: "VERDADEIRO! Norma 11: Respeito é atitude, sempre! Parabéns por chegar ao final da jornada!",
+          feedbackWarn: "Isso é VERDADEIRO! A Norma 11 estabelece que agressões físicas ou verbais, bullying, desacato, álcool ou drogas podem gerar suspensão de até três dias."
+        }
+      ];
+    }
+
+    /* =========================================================================
+       5. UTILITÁRIOS DE PONTUAÇÃO, MEDALHAS E HUD
+       ========================================================================= */
+    function awardPoints(isCorrect, customPts = 100) {
+      state.totalEvaluated++;
+      if (isCorrect) {
+        state.correctCount++;
+        state.combo++;
+        if (state.combo > state.bestCombo) state.bestCombo = state.combo;
+        const bonus = (state.combo - 1) * 20;
+        const gained = customPts + bonus;
+        state.score += gained;
+        if (state.teamsMode) state.teamScores[state.currentTeam] += gained;
+        SoundFX.ok(state.combo);
+        return gained;
+      } else {
+        state.combo = 0;
+        SoundFX.warn();
+        return 0;
+      }
+    }
+
+    function unlockMedal(index) {
+      if (typeof index === "number" && !state.medals[index]) {
+        state.medals[index] = true;
+        SoundFX.medal();
+        updateHud();
+      }
+    }
+
+    function rotateTeamIfNeeded() {
+      if (state.teamsMode) {
+        state.currentTeam = state.currentTeam === 0 ? 1 : 0;
+      }
+    }
+
+    function updateHud() {
+      const hud = document.getElementById("game-hud");
+      const btnHome = document.getElementById("btn-home");
+      if (state.screen !== "play") {
+        hud.classList.add("hidden");
+        btnHome.classList.toggle("hidden", state.screen === "start");
+        return;
+      }
+      hud.classList.remove("hidden");
+      btnHome.classList.remove("hidden");
+
+      const step = state.steps[state.stepIndex];
+      document.getElementById("hud-clock").textContent = `⏰ ${step.clock}`;
+      document.getElementById("hud-phase").textContent = step.phaseName;
+      document.getElementById("hud-score").textContent = `⭐ ${state.score} pts`;
+
+      const comboEl = document.getElementById("hud-combo");
+      if (state.combo >= 2) {
+        comboEl.textContent = `🔥 Combo x${state.combo}`;
+        comboEl.classList.remove("hidden");
+      } else {
+        comboEl.classList.add("hidden");
+      }
+
+      const pct = Math.round((state.stepIndex / state.steps.length) * 100);
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+      document.querySelector(".progress-track").setAttribute("aria-valuenow", String(pct));
+
+      document.querySelectorAll(".medal-dot").forEach((dot) => {
+        const idx = Number(dot.dataset.medal);
+        dot.classList.toggle("earned", !!state.medals[idx]);
+      });
+
+      const teamBar = document.getElementById("team-turn-bar");
+      if (state.teamsMode) {
+        teamBar.classList.remove("hidden");
+        const pBadge = document.getElementById("team-purple-badge");
+        const gBadge = document.getElementById("team-gold-badge");
+        pBadge.textContent = `🟣 Time Roxo: ${state.teamScores[0]} pts`;
+        gBadge.textContent = `🟡 Time Amarelo: ${state.teamScores[1]} pts`;
+        pBadge.classList.toggle("current", state.currentTeam === 0);
+        gBadge.classList.toggle("current", state.currentTeam === 1);
+        document.getElementById("team-turn-label").textContent =
+          state.currentTeam === 0 ? "👉 Vez do Time Roxo!" : "👉 Vez do Time Amarelo!";
+      } else {
+        teamBar.classList.add("hidden");
+      }
+    }
+
+    /* =========================================================================
+       6. RENDERIZAÇÃO DAS TELAS
+       ========================================================================= */
+    const stage = document.getElementById("stage");
+
+    function renderStart() {
+      stopConfetti();
+      state.screen = "start";
+      updateHud();
+      stage.innerHTML = `
+        <div class="hero-banner">
+          <div class="hero-ribbon">Normas Internas · Juntos Aprendemos Melhor</div>
+          <h1 class="hero-title">Colégio Estadual Rio Sono Professora Aldeny de Castro Alexandre</h1>
+          <p class="hero-subtitle">🎮 Aventura Interativa: Um Dia no 6º Ano!</p>
+          <div class="hero-tagline">✨ 5 Fases · Mini-games · Todas as 13 Normas na Prática</div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="hero-badge-card" style="background:#FFD154;">🎒</div>
+            <div class="hero-badge-card tall" style="background:#7C4DFF; border-color:#FFD154;">⏰</div>
+            <div class="hero-badge-card tall" style="background:#22C55E;">🤝</div>
+            <div class="hero-badge-card" style="background:#F7B928;">🏆</div>
+          </div>
+        </div>
+
+        <div class="setup-body">
+          <div class="setup-grid">
+            <div class="setup-box">
+              <h3>🌞 1. Escolha o seu turno</h3>
+              <div class="choice-row">
+                <button type="button" class="toggle-card ${state.shift === "manha" ? "selected" : ""}" data-shift="manha">
+                  <strong>🌅 Manhã</strong>
+                  <span>07h às 11h25 · Lanche 09h20</span>
+                </button>
+                <button type="button" class="toggle-card ${state.shift === "tarde" ? "selected" : ""}" data-shift="tarde">
+                  <strong>🌇 Tarde</strong>
+                  <span>13h às 17h25 · Lanche 15h20</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="setup-box">
+              <h3>🎯 2. Como vamos jogar?</h3>
+              <div class="choice-row">
+                <button type="button" class="toggle-card ${!state.teamsMode ? "selected" : ""}" data-teams="0">
+                  <strong>👤 Individual / Turma</strong>
+                  <span>Placar único para jogar junto</span>
+                </button>
+                <button type="button" class="toggle-card ${state.teamsMode ? "selected" : ""}" data-teams="1">
+                  <strong>⚡ 2 Equipes (Sala)</strong>
+                  <span>Time Roxo vs. Time Amarelo</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="start-actions">
+            <button id="btn-start-game" type="button" class="btn-primary">
+              🚀 Começar o Dia na Escola!
+            </button>
+            <button id="btn-open-rules-home" type="button" class="btn-secondary">
+              📜 Ler as 13 Normas Antes
+            </button>
+          </div>
+          <p style="text-align:center; font-size:0.86rem; color:var(--ink-500); font-weight:700;">
+            💡 Dica para sala de aula: ative o botão <strong>🖥️ Projetor</strong> no topo para fonte ampliada e atalhos de teclado (teclas 1–4 e Enter).
+          </p>
+        </div>
+      `;
+
+      stage.querySelectorAll("[data-shift]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          SoundFX.click();
+          state.shift = btn.dataset.shift;
+          renderStart();
+        });
+      });
+
+      stage.querySelectorAll("[data-teams]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          SoundFX.click();
+          state.teamsMode = btn.dataset.teams === "1";
+          renderStart();
+        });
+      });
+
+      document.getElementById("btn-open-rules-home").addEventListener("click", openRulesModal);
+      document.getElementById("btn-start-game").addEventListener("click", startGame);
+    }
+
+    function startGame() {
+      stopConfetti();
+      SoundFX.medal();
+      state.screen = "play";
+      state.steps = buildSteps(state.shift);
+      state.stepIndex = 0;
+      state.score = 0;
+      state.combo = 0;
+      state.bestCombo = 0;
+      state.correctCount = 0;
+      state.totalEvaluated = 0;
+      state.currentTeam = 0;
+      state.teamScores = [0, 0];
+      state.medals = [false, false, false, false, false];
+      renderCurrentStep();
+    }
+
+    function renderCurrentStep() {
+      if (state.stepIndex >= state.steps.length) {
+        renderEnd();
+        return;
+      }
+      state.answeredCurrent = false;
+      state.backpackPicked = new Set();
+      state.backpackErrors = 0;
+      state.patrolIdx = 0;
+      state.patrolAnswered = false;
+      updateHud();
+
+      const step = state.steps[state.stepIndex];
+      if (step.type === "backpack") renderBackpackStep(step);
+      else if (step.type === "choice") renderChoiceStep(step);
+      else if (step.type === "clockChoice") renderClockChoiceStep(step);
+      else if (step.type === "patrol") renderPatrolStep(step);
+      else if (step.type === "tf") renderTFStep(step);
+    }
+
+    function sceneHeaderHTML(step) {
+      return `
+        <div class="scene-header">
+          <div>
+            <div class="phase-tag">${step.phaseName} · ⏰ ${step.clock}</div>
+            <h2 class="scene-title">${step.title}</h2>
+          </div>
+          <div class="scene-visual" aria-hidden="true">
+            <span style="font-size:2.7rem; line-height:1;">${step.icon}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    /* --- MINI-GAME 1: MOCHILA & LOOK --- */
+    function renderBackpackStep(step) {
+      stage.innerHTML = `
+        ${sceneHeaderHTML(step)}
+        <div class="scene-body">
+          <div class="scene-story">${step.story}</div>
+          <div class="backpack-status">
+            <span id="bp-counter">🎒 Itens corretos na mochila: 0 / 4</span>
+            <span style="font-size:0.86rem;">Normas 2, 5, 7 e 12</span>
+          </div>
+          <div class="items-grid" id="bp-grid">
+            ${step.items.map((it) => `
+              <button type="button" class="item-card" data-item="${it.id}">
+                <span class="item-icon">${it.emoji}</span>
+                <strong>${it.label}</strong>
+                <small>${it.sub}</small>
+              </button>
+            `).join("")}
+          </div>
+          <div id="step-feedback"></div>
+        </div>
+      `;
+
+      const fb = document.getElementById("step-feedback");
+      const counter = document.getElementById("bp-counter");
+
+      stage.querySelectorAll(".item-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          if (state.answeredCurrent) return;
+          const item = step.items.find((x) => x.id === card.dataset.item);
+          if (!item || state.backpackPicked.has(item.id)) return;
+
+          if (item.ok) {
+            state.backpackPicked.add(item.id);
+            card.classList.add("picked-ok");
+            card.disabled = true;
+            const pts = awardPoints(true, 60);
+            updateHud();
+            counter.textContent = `🎒 Itens corretos na mochila: ${state.backpackPicked.size} / 4`;
+
+            const done = state.backpackPicked.size === 4;
+            if (done) {
+              state.answeredCurrent = true;
+              unlockMedal(step.medalIndex);
+              launchConfetti(40);
+            }
+            fb.innerHTML = `
+              <div class="feedback-box ok">
+                <div class="feedback-head">
+                  <span>✅ ${done ? "Mochila e uniforme prontos! Medalha Mochila Nota 10 desbloqueada!" : `Ótima escolha! (+${pts} pts)`}</span>
+                  <span class="norma-chip">Norma ${item.norma}</span>
+                </div>
+                <div class="feedback-text">${item.msg}</div>
+                ${done ? `<div class="next-row"><button id="btn-next-step" type="button" class="btn-primary">Ir para o Portão da Escola →</button></div>` : ""}
+              </div>
+            `;
+            if (done) {
+              document.getElementById("btn-next-step").addEventListener("click", goNextStep);
+            }
+          } else {
+            state.backpackErrors++;
+            card.classList.remove("picked-bad");
+            void card.offsetWidth;
+            card.classList.add("picked-bad");
+            card.disabled = true;
+            awardPoints(false);
+            updateHud();
+            fb.innerHTML = `
+              <div class="feedback-box warn">
+                <div class="feedback-head">
+                  <span>⚠️ Opa! Esse item fica em casa!</span>
+                  <span class="norma-chip">Norma ${item.norma}</span>
+                </div>
+                <div class="feedback-text">${item.msg}</div>
+              </div>
+            `;
+          }
+        });
+      });
+    }
+
+    /* --- CENA DE ESCOLHA (FASES 2, 3, 5) --- */
+    function renderChoiceStep(step) {
+      const clockMarkup = step.clockBox ? `
+        <div class="clock-showcase">
+          <div class="digital-clock">${step.clockBox.time}</div>
+          <div class="clock-meta">
+            <strong>${step.clockBox.heading}</strong>
+            <span>${step.clockBox.detail}</span>
+          </div>
+        </div>
+      ` : "";
+
+      // Embaralhamento determinístico leve mantendo variedade de posição da correta
+      const indexed = step.options.map((o, i) => ({ ...o, orig: i }));
+      const rot = (state.stepIndex * 2 + (state.shift === "tarde" ? 1 : 0)) % indexed.length;
+      const ordered = indexed.slice(rot).concat(indexed.slice(0, rot));
+
+      stage.innerHTML = `
+        ${sceneHeaderHTML(step)}
+        <div class="scene-body">
+          ${clockMarkup}
+          <div class="scene-story">${step.story}</div>
+          <div class="options-list" id="options-list">
+            ${ordered.map((opt, idx) => `
+              <button type="button" class="option-btn" data-idx="${idx}" data-ok="${opt.ok ? "1" : "0"}">
+                <span class="key-badge">${idx + 1}</span>
+                <span>${opt.text}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div id="step-feedback"></div>
+        </div>
+      `;
+
+      const buttons = Array.from(stage.querySelectorAll(".option-btn"));
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => handleChoiceAnswer(step, btn, buttons));
+      });
+    }
+
+    function handleChoiceAnswer(step, clickedBtn, allButtons) {
+      if (state.answeredCurrent) return;
+      state.answeredCurrent = true;
+      const isOk = clickedBtn.dataset.ok === "1";
+
+      allButtons.forEach((b) => {
+        b.disabled = true;
+        if (b.dataset.ok === "1") b.classList.add("correct");
+      });
+      if (!isOk) clickedBtn.classList.add("wrong");
+
+      const pts = awardPoints(isOk, 100);
+      if (typeof step.medalIndex === "number") {
+        unlockMedal(step.medalIndex);
+        if (isOk) launchConfetti(36);
+      }
+      updateHud();
+
+      const fb = document.getElementById("step-feedback");
+      fb.innerHTML = `
+        <div class="feedback-box ${isOk ? "ok" : "warn"}">
+          <div class="feedback-head">
+            <span>${isOk ? `✅ Mandou bem! (+${pts} pts)` : "💡 Vamos revisar essa norma juntos!"}</span>
+            <span class="norma-chip">Norma ${step.norma}</span>
+          </div>
+          <div class="feedback-text">${isOk ? step.feedbackOk : step.feedbackWarn}</div>
+          <div class="next-row">
+            <button id="btn-next-step" type="button" class="btn-primary">Continuar →</button>
+          </div>
+        </div>
+      `;
+      document.getElementById("btn-next-step").addEventListener("click", goNextStep);
+    }
+
+    /* --- MINI-GAME RELÓGIO DO LANCHE --- */
+    function renderClockChoiceStep(step) {
+      stage.innerHTML = `
+        ${sceneHeaderHTML(step)}
+        <div class="scene-body">
+          <div class="scene-story">${step.story}</div>
+          <div class="options-list grid-3" id="options-list">
+            ${step.choices.map((ch, idx) => `
+              <button type="button" class="option-btn clock-choice" data-idx="${idx}" data-ok="${ch.ok ? "1" : "0"}">
+                <span class="key-badge">${idx + 1}</span>
+                <span>⏰ ${ch.text}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div id="step-feedback"></div>
+        </div>
+      `;
+      const buttons = Array.from(stage.querySelectorAll(".option-btn"));
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => handleChoiceAnswer(step, btn, buttons));
+      });
+    }
+
+    /* --- MINI-GAME PATRULHA DO RECREIO (3 MISSÕES) --- */
+    function renderPatrolStep(step) {
+      const m = step.missions[state.patrolIdx];
+      state.patrolAnswered = false;
+
+      const ordered = state.patrolIdx % 2 === 1 ? [m.options[1], m.options[0]] : m.options;
+
+      stage.innerHTML = `
+        ${sceneHeaderHTML(step)}
+        <div class="scene-body">
+          <div class="patrol-progress">
+            ${step.missions.map((ms, i) => `
+              <span class="patrol-pill ${i < state.patrolIdx ? "done" : i === state.patrolIdx ? "active" : ""}">
+                ${i < state.patrolIdx ? "✅" : i === state.patrolIdx ? "👉" : "⏳"} ${ms.badge}
+              </span>
+            `).join("")}
+          </div>
+          <div class="scene-story"><strong>${m.badge}:</strong> ${m.prompt}</div>
+          <div class="options-list" id="options-list">
+            ${ordered.map((opt, idx) => `
+              <button type="button" class="option-btn" data-idx="${idx}" data-ok="${opt.ok ? "1" : "0"}">
+                <span class="key-badge">${idx + 1}</span>
+                <span>${opt.text}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div id="step-feedback"></div>
+        </div>
+      `;
+
+      const buttons = Array.from(stage.querySelectorAll(".option-btn"));
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (state.patrolAnswered) return;
+          state.patrolAnswered = true;
+          const isOk = btn.dataset.ok === "1";
+
+          buttons.forEach((b) => {
+            b.disabled = true;
+            if (b.dataset.ok === "1") b.classList.add("correct");
+          });
+          if (!isOk) btn.classList.add("wrong");
+
+          const pts = awardPoints(isOk, 100);
+          const isLastMission = state.patrolIdx === step.missions.length - 1;
+          if (isLastMission) {
+            state.answeredCurrent = true;
+            unlockMedal(step.medalIndex);
+            if (isOk) launchConfetti(42);
+          }
+          updateHud();
+
+          const fb = document.getElementById("step-feedback");
+          fb.innerHTML = `
+            <div class="feedback-box ${isOk ? "ok" : "warn"}">
+              <div class="feedback-head">
+                <span>${isOk ? `✅ Boa, patrulheiro! (+${pts} pts)` : "💡 Atenção à regra no recreio!"}</span>
+                <span class="norma-chip">Norma ${m.norma}</span>
+              </div>
+              <div class="feedback-text">${isOk ? m.feedbackOk : m.feedbackWarn}</div>
+              <div class="next-row">
+                <button id="btn-next-step" type="button" class="btn-primary">
+                  ${isLastMission ? "Ir para a Reta Final →" : "Próxima Situação no Pátio →"}
+                </button>
+              </div>
+            </div>
+          `;
+          document.getElementById("btn-next-step").addEventListener("click", () => {
+            SoundFX.click();
+            if (isLastMission) {
+              goNextStep();
+            } else {
+              rotateTeamIfNeeded();
+              state.patrolIdx++;
+              updateHud();
+              renderPatrolStep(step);
+            }
+          });
+        });
+      });
+    }
+
+    /* --- BÔNUS RELÂMPAGO: VERDADEIRO OU MITO --- */
+    function renderTFStep(step) {
+      stage.innerHTML = `
+        ${sceneHeaderHTML(step)}
+        <div class="scene-body">
+          <div class="scene-story">${step.story}</div>
+          <div class="options-list grid-2" id="options-list">
+            <button type="button" class="option-btn tf-btn" data-idx="0" data-ok="${step.answerIsTrue ? "1" : "0"}">
+              <span class="key-badge">1</span>
+              <span>✅ VERDADEIRO</span>
+            </button>
+            <button type="button" class="option-btn tf-btn" data-idx="1" data-ok="${!step.answerIsTrue ? "1" : "0"}">
+              <span class="key-badge">2</span>
+              <span>❌ MITO</span>
+            </button>
+          </div>
+          <div id="step-feedback"></div>
+        </div>
+      `;
+      const buttons = Array.from(stage.querySelectorAll(".option-btn"));
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => handleChoiceAnswer(step, btn, buttons));
+      });
+    }
+
+    function goNextStep() {
+      SoundFX.click();
+      rotateTeamIfNeeded();
+      state.stepIndex++;
+      renderCurrentStep();
+    }
+
+    /* --- TELA FINAL --- */
+    function renderEnd() {
+      state.screen = "end";
+      updateHud();
+      SoundFX.victory();
+      launchConfetti(110);
+
+      const accuracy = state.totalEvaluated > 0
+        ? Math.round((state.correctCount / state.totalEvaluated) * 100)
+        : 100;
+
+      let rank = "Explorador das Normas";
+      let msg = "Você completou o turno inteiro e revisou todas as 13 normas da escola!";
+      if (accuracy >= 90) {
+        rank = "Lenda do 6º Ano!";
+        msg = "Desempenho espetacular! Você dominou as 13 normas e mostrou que respeito é atitude, sempre!";
+      } else if (accuracy >= 70) {
+        rank = "Estudante Exemplar do Rio Sono";
+        msg = "Mandou muito bem! Você já conhece quase tudo para fazer um 6º ano incrível.";
+      }
+
+      let teamResultHTML = "";
+      if (state.teamsMode) {
+        const [p, g] = state.teamScores;
+        let winnerText = "🤝 Empate técnico! As duas equipes mandaram muito bem!";
+        if (p > g) winnerText = `🟣 Time Roxo venceu com ${p} pts contra ${g} pts!`;
+        else if (g > p) winnerText = `🟡 Time Amarelo venceu com ${g} pts contra ${p} pts!`;
+        teamResultHTML = `
+          <div class="feedback-box ok" style="text-align:center;">
+            <div class="feedback-head" style="justify-content:center; font-size:1.15rem;">${winnerText}</div>
+            <div class="feedback-text">🟣 Time Roxo: ${p} pts &nbsp;|&nbsp; 🟡 Time Amarelo: ${g} pts</div>
+          </div>
+        `;
+      }
+
+      stage.innerHTML = `
+        <div class="final-hero">
+          <div class="trophy-big" aria-hidden="true">🏆</div>
+          <div class="hero-ribbon">Missão Concluída · Turno da ${getShiftTimes(state.shift).nome}</div>
+          <h1 class="hero-title" style="font-size:clamp(1.5rem, 3.2vw, 2.2rem);">${rank}</h1>
+          <p class="hero-subtitle" style="margin-bottom:0;">Colégio Estadual Rio Sono Professora Aldeny de Castro Alexandre</p>
+        </div>
+
+        <div class="setup-body">
+          <p style="text-align:center; font-size:1.08rem; font-weight:800; color:var(--ink-700);">${msg}</p>
+          ${teamResultHTML}
+
+          <div class="stats-grid">
+            <div class="stat-tile">
+              <strong>${state.score}</strong>
+              <span>⭐ Pontuação Total</span>
+            </div>
+            <div class="stat-tile">
+              <strong>${accuracy}%</strong>
+              <span>🎯 Aproveitamento (${state.correctCount}/${state.totalEvaluated})</span>
+            </div>
+            <div class="stat-tile">
+              <strong>x${state.bestCombo}</strong>
+              <span>🔥 Maior Combo</span>
+            </div>
+            <div class="stat-tile">
+              <strong>13 / 13</strong>
+              <span>📜 Normas Trabalhadas</span>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="color:var(--purple-800); margin-bottom:10px; text-align:center;">🏅 Medalhas Conquistadas</h3>
+            <div class="medals-grid">
+              ${MEDALS.map((m) => `
+                <div class="medal-card">
+                  <span class="m-ico">${m.icon}</span>
+                  <strong>${m.name}</strong>
+                  <small>${m.desc}</small>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="start-actions">
+            <button id="btn-replay" type="button" class="btn-primary">🔄 Jogar Novamente</button>
+            <button id="btn-other-shift" type="button" class="btn-secondary">
+              ${state.shift === "manha" ? "🌇 Testar Turno da Tarde" : "🌅 Testar Turno da Manhã"}
+            </button>
+            <button id="btn-rules-end" type="button" class="btn-secondary">📜 Revisar as 13 Normas</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("btn-replay").addEventListener("click", startGame);
+      document.getElementById("btn-other-shift").addEventListener("click", () => {
+        state.shift = state.shift === "manha" ? "tarde" : "manha";
+        startGame();
+      });
+      document.getElementById("btn-rules-end").addEventListener("click", openRulesModal);
+    }
+
+    /* =========================================================================
+       7. MODAL DAS 13 NORMAS, CONTROLES DA BARRA E ATALHOS DE TECLADO
+       ========================================================================= */
+    const rulesModal = document.getElementById("rules-modal");
+    document.getElementById("rules-list").innerHTML = NORMAS.map((n) => `
+      <div class="norma-item">
+        <div class="norma-num">${n.n}</div>
+        <p>${n.texto}</p>
+      </div>
+    `).join("");
+
+    function openRulesModal() {
+      SoundFX.click();
+      rulesModal.classList.add("open");
+    }
+
+    function closeRulesModal() {
+      SoundFX.click();
+      rulesModal.classList.remove("open");
+    }
+
+    document.getElementById("btn-rules").addEventListener("click", openRulesModal);
+    document.getElementById("btn-close-rules").addEventListener("click", closeRulesModal);
+    rulesModal.addEventListener("click", (e) => {
+      if (e.target === rulesModal) closeRulesModal();
+    });
+
+    const btnProjector = document.getElementById("btn-projector");
+    btnProjector.addEventListener("click", () => {
+      SoundFX.click();
+      state.projector = !state.projector;
+      document.body.classList.toggle("projector-mode", state.projector);
+      btnProjector.classList.toggle("active", state.projector);
+    });
+
+    const btnSound = document.getElementById("btn-sound");
+    btnSound.addEventListener("click", () => {
+      const next = !SoundFX.isEnabled();
+      SoundFX.setEnabled(next);
+      btnSound.classList.toggle("active", next);
+      btnSound.textContent = next ? "🔊 Som" : "🔇 Mudo";
+      if (next) SoundFX.click();
+    });
+
+    document.getElementById("btn-home").addEventListener("click", () => {
+      SoundFX.click();
+      renderStart();
+    });
+
+    // Atalhos de teclado úteis para Modo Projetor / Lousa Digital
+    window.addEventListener("keydown", (e) => {
+      if (rulesModal.classList.contains("open")) {
+        if (e.key === "Escape") closeRulesModal();
+        return;
+      }
+      if (state.screen !== "play") return;
+
+      if (["1", "2", "3", "4"].includes(e.key)) {
+        const idx = Number(e.key) - 1;
+        const btn = stage.querySelector(`.option-btn[data-idx="${idx}"]`);
+        if (btn && !btn.disabled) btn.click();
+      } else if (e.key === "Enter" || e.key === " ") {
+        const nextBtn = document.getElementById("btn-next-step");
+        if (nextBtn) {
+          e.preventDefault();
+          nextBtn.click();
+        }
+      }
+    });
+
+    // Inicializar tela inicial
+    renderStart();
+  </script>
+</body>
+</html>
